@@ -1,0 +1,19 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\asrit\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "python.analysis.extraPaths": [
+    "./backend",
+    "./experiments",
+    "./stage1_mri_vit",
+    "./stage2_cognitive",
+    "./stage3_multimodal",
+    "./stage4_explain"
+  ],
+  "python.analysis.exclude": [
+    ".venv/**",
+    "frontend/dist/**",
+    "unslop/**",
+    "unslop-repo/**",
+    "**/node_modules/**"
+  ],
+  "css.lint.unknownAtRules": "ignore"
+}

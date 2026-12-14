@@ -1,0 +1,18 @@
+python-interpreter-path = 'C:\Users\asrit\AppData\Local\Programs\Python\Python311\python.exe'
+search-path = [
+  ".",
+  "backend",
+  "experiments",
+  "stage1_mri_vit",
+  "stage2_cognitive",
+  "stage3_multimodal",
+  "stage4_explain",
+]
+project-excludes = [
+  ".venv/**",
+  "frontend/**",
+  "unslop/**",
+  "unslop-repo/**",
+  "**/__pycache__/**",
+  "**/node_modules/**",
+]

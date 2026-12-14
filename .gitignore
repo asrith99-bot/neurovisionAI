@@ -1,0 +1,25 @@
+# Excluded per request
+unslop/
+unslop-repo/
+.venv/
+env/
+.env
+.env.*
+.agents/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+
+# Runtime database, caches, and user-uploaded scan artifacts
+backend/data/app.db
+backend/data/mpl/
+backend/data/slices/
+backend/data/uploads/*
+!backend/data/uploads/test_mri.png

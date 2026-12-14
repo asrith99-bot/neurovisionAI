@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroVision AI — Cognitive Assessment Prototype</title>
+<style>
+:root {
+  --bg-main: #050706;
+  --bg-secondary: #080D0A;
+  --bg-card: #0B110D;
+  --bg-elevated: #101912;
+  --green-primary: #00E676;
+  --green-secondary: #00C853;
+  --green-soft: #69F0AE;
+  --text-primary: #F5F7F5;
+  --text-secondary: #A5B3A9;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-emerald: rgba(0, 230, 118, 0.25);
+}
+* { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+body {
+  margin: 0;
+  background: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.05) 0%, transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px; }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45), 0 0 18px rgba(0,230,118,0.06), inset 0 1px 0 rgba(255,255,255,0.035);
+  transition: all 200ms ease;
+}
+.card:hover {
+  border-color: var(--border-emerald);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.55), 0 0 24px rgba(0,230,118,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+h1 { font-size: 24px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+h1 span { color: var(--green-primary); }
+h2 { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
+.sub { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+.disc {
+  background: var(--bg-card);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fde68a;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12px;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button {
+  background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-secondary) 100%);
+  color: #050706;
+  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 6px 6px 6px 0;
+  box-shadow: 0 4px 16px rgba(0,230,118,0.3);
+  transition: all 200ms ease;
+}
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--green-soft) 0%, var(--green-primary) 100%);
+  box-shadow: 0 6px 22px rgba(0,230,118,0.45);
+  transform: translateY(-1px);
+}
+button:disabled {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: #556056;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+button.ghost {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+button.ghost:hover {
+  border-color: var(--border-emerald);
+  color: var(--text-primary);
+  box-shadow: 0 0 14px rgba(0,230,118,0.12);
+}
+.pill {
+  display: inline-block;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-emerald);
+  color: var(--green-soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 4px;
+  font-size: 12px;
+  font-family: monospace;
+}
+.word-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.word {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-secondary);
+  font-family: monospace;
+  transition: all 180ms ease;
+}
+.word:hover { border-color: var(--border-emerald); color: var(--text-primary); }
+.word.sel {
+  background: var(--bg-elevated);
+  border-color: var(--green-primary);
+  color: var(--green-primary);
+  box-shadow: 0 0 12px rgba(0,230,118,0.25), inset 0 0 8px rgba(0,230,118,0.15);
+}
+.word.show {
+  background: var(--bg-elevated);
+  border-color: var(--border-emerald);
+  color: var(--text-primary);
+  cursor: default;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,230,118,0.08);
+}
+.big {
+  font-size: 96px;
+  text-align: center;
+  margin: 16px 0;
+  font-family: monospace;
+  font-weight: 900;
+  color: var(--green-primary);
+  min-height: 120px;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 24px rgba(0,230,118,0.3);
+}
+.timer {
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid var(--border-subtle);
+}
+.timer>div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-secondary), var(--green-primary));
+  width: 0%;
+  box-shadow: 0 0 8px var(--green-primary);
+}
+textarea {
+  width: 100%;
+  min-height: 90px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 12px;
+  font-size: 14px;
+  font-family: monospace;
+  outline: none;
+  transition: border-color 180ms;
+}
+textarea:focus { border-color: var(--green-primary); box-shadow: 0 0 12px rgba(0,230,118,0.2); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { border-bottom: 1px solid var(--border-subtle); padding: 10px 8px; text-align: left; }
+th { font-family: monospace; text-transform: uppercase; font-size: 11px; color: var(--text-secondary); }
+.good { color: var(--green-primary); }
+.warn { color: #fbbf24; }
+.bad { color: #f87171; }
+pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: auto;
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--green-soft);
+  max-height: 220px;
+}
+.nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.step {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: monospace;
+  font-weight: 600;
+  transition: all 180ms ease;
+}
+.step.on {
+  background: var(--bg-elevated);
+  border-color: var(--green-primary);
+  color: var(--green-primary);
+  box-shadow: 0 0 14px rgba(0,230,118,0.18);
+}
+.step.done {
+  background: var(--bg-elevated);
+  border-color: var(--border-emerald);
+  color: var(--green-soft);
+}
+#pressBtn {
+  font-size: 16px;
+  font-family: monospace;
+  padding: 20px 40px;
+  width: 100%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.kbd {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--green-primary);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🧠 NeuroVision<span>AI</span> — Cognitive Assessment</h1>
+<div class="sub">Stage 2 computerized battery: Word Memory → Continuous Vigilance (CPT) → Narrative Story Recall → 10-D Latents</div>
+<div class="disc">⚠️ <b>Clinical Risk Screening Only:</b> NOT a definitive medical diagnosis. Decision-support software prototype.</div>
+<div class="nav">
+<div class="step on" id="s1">1 · Memory</div><div class="step" id="s2">2 · Attention</div><div class="step" id="s3">3 · Recall</div><div class="step" id="s4">4 · Results</div>
+</div>
+
+<!-- TEST 1 -->
+<div class="card" id="t1">
+<h2>Test 1 — Visual Word Memory Encoding</h2>
+<div class="sub">Memorize the <span id="memN"></span> stimulus items, then pick exactly the ones you saw.</div>
+<div id="memPhase"></div>
+</div>
+
+<!-- TEST 2 -->
+<div class="card" id="t2" style="display:none">
+<h2>Test 2 — Continuous Performance Vigilance (CPT)</h2>
+<div class="sub">A digit flashes every 0.8s (<span id="attN"></span> trials). Press the button (or <span class="kbd">Space</span>) <b>only when you see 7</b>.</div>
+<div class="big" id="attStim">–</div>
+<div class="timer"><div id="attBar"></div></div>
+<button id="pressBtn" disabled>PRESS ON 7</button>
+<div id="attLive" class="sub" style="margin-top:10px"></div>
+<div style="margin-top:12px"><button id="attStart">▶ Start attention test</button></div>
+</div>
+
+<!-- TEST 3 -->
+<div class="card" id="t3" style="display:none">
+<h2>Test 3 — Narrative Delayed Recall</h2>
+<div class="sub">Study the narrative context, pause through a countdown distractor, then reproduce all details.</div>
+<div id="recPhase"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="card" id="t4" style="display:none">
+<h2>Results — 10-Dimensional Cognitive Features</h2>
+<div id="resTable"></div>
+<h3 style="margin-top:18px;font-size:14px;color:var(--text-secondary);text-transform:uppercase;font-family:monospace">Feature vector → Posterior Fusion Head</h3>
+<pre id="featJson"></pre>
+<div style="margin-top:14px">
+<button id="dlBtn">⬇ Download results JSON</button>
+<button class="ghost" id="restartBtn">↺ Restart all tests</button>
+</div>
+</div>
+</div>
+
+<script>
+"use strict";
+// ---------- utils ----------
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const R={memory:null,attention:null,recall:null};
+function step(n){for(let i=1;i<=4;i++){const e=$("s"+i);e.className="step"+(i<n?" done":i===n?" on":"");}}
+function go(id){for(const t of["t1","t2","t3","t4"])$(t).style.display="none";$(id).style.display="block";window.scrollTo(0,0);}
+
+// ---------- TEST 1: MEMORY ----------
+const MEM_ALL=["Apple","Chair","River","Book","Tiger","Piano","Cloud","Bridge","Knife","Garden","Train","Moon","Coin","Forest","Bottle","Watch","Horse","Candle","Ocean","Ladder"];
+const MEM_SHOW_N=8, MEM_TIME=10;
+let memShown=[],memOpts=[];
+async function memStudy(){
+  $("memN").textContent=MEM_SHOW_N;
+  memShown=[...MEM_ALL].sort(()=>Math.random()-.5).slice(0,MEM_SHOW_N);
+  let html=`<div class="sub" style="margin-bottom:12px">⏱ Memorize stimulus items — <b id="memCd" style="color:var(--green-primary)">${MEM_TIME}</b>s remaining</div><div class="word-grid">`+
+    memShown.map(w=>`<div class="word show">${w}</div>`).join("")+`</div>`;
+  $("memPhase").innerHTML=html;
+  for(let t=MEM_TIME;t>0;t--){$("memCd").textContent=t;await sleep(1000);}
+  memTest();
+}
+function memTest(){
+  const distract=[...MEM_ALL].filter(w=>!memShown.includes(w)).sort(()=>Math.random()-.5).slice(0,MEM_SHOW_N);
+  memOpts=[...memShown,...distract].sort(()=>Math.random()-.5);
+  $("memPhase").innerHTML=`<div class="sub" style="margin-bottom:12px">Select exactly the <b>${MEM_SHOW_N}</b> items previously displayed:</div>
+  <div class="word-grid" id="memGrid">`+memOpts.map((w,i)=>`<div class="word" data-i="${i}">${w}</div>`).join("")+`</div>
+  <div style="margin-top:14px"><button id="memSub">Submit memory answers</button></div>`;
+  document.querySelectorAll("#memGrid .word").forEach(el=>el.onclick=()=>el.classList.toggle("sel"));
+  $("memSub").onclick=()=>{
+    const picked=[...document.querySelectorAll("#memGrid .word.sel")].map(e=>e.textContent);
+    const tp=picked.filter(w=>memShown.includes(w)).length;
+    const fp=picked.length-tp, fn=MEM_SHOW_N-tp;
+    R.memory={shown:memShown,picked,tp,fp,fn,acc:+(tp/MEM_SHOW_N).toFixed(3),
+      precision:picked.length?+(tp/picked.length).toFixed(3):0};
+    $("memPhase").innerHTML+=`<div style="margin-top:12px;font-family:monospace;font-size:13px">Memory score: <b style="color:var(--green-primary)">${tp}/${MEM_SHOW_N}</b> (${(tp/MEM_SHOW_N*100).toFixed(0)}%)
+      <span class="sub" style="margin-left:8px">· False alarms: ${fp}</span></div>
+      <div style="margin-top:12px"><button id="toT2">Continue → Attention test</button></div>`;
+    $("toT2").onclick=()=>{step(2);go("t2");};
+  };
+}
+
+// ---------- TEST 2: ATTENTION ----------
+const ATT_TRIALS=30, ATT_MS=800, ATT_P7=0.30;
+let attSeq=[],attRT=[],attHits=0,attFA=0,attMiss=0,attOn=null,attRunning=false,attI=0;
+$("attN").textContent=ATT_TRIALS;
+function attBuild(){
+  attSeq=[];
+  for(let i=0;i<ATT_TRIALS;i++){
+    attSeq.push(Math.random()<ATT_P7?7:[1,2,3,4,5,6,8,9][Math.floor(Math.random()*8)]);
+  }
+}
+$("attStart").onclick=async()=>{
+  attBuild();attRT=[];attHits=0;attFA=0;attMiss=0;attRunning=true;attI=0;
+  $("attStart").disabled=true;$("pressBtn").disabled=false;
+  for(let i=0;i<ATT_TRIALS;i++){
+    attI=i;$("attStim").textContent=attSeq[i];
+    $("attBar").style.width=((i+1)/ATT_TRIALS*100)+"%";
+    attOn=performance.now();$("attStim").dataset.pending="1";
+    await sleep(ATT_MS);
+    if(attSeq[i]===7&&$("attStim").dataset.pending==="1")attMiss++;
+    $("attStim").dataset.pending="0";
+  }
+  attRunning=false;$("pressBtn").disabled=true;
+  const n7=attSeq.filter(v=>v===7).length, nGo=ATT_TRIALS-n7;
+  const rtMean=attRT.length?attRT.reduce((a,b)=>a+b,0)/attRT.length:0;
+  const rtSd=attRT.length>1?Math.sqrt(attRT.reduce((a,b)=>a+(b-rtMean)**2,0)/attRT.length):0;
+  R.attention={trials:ATT_TRIALS,n_targets:n7,hits:attHits,misses:attMiss,false_alarms:attFA,
+    hit_rate:n7?+(attHits/n7).toFixed(3):0,fa_rate:nGo?+(attFA/nGo).toFixed(3):0,
+    rt_mean_ms:+rtMean.toFixed(1),rt_std_ms:+rtSd.toFixed(1)};
+  $("attLive").innerHTML=`Hits <b class="good">${attHits}/${n7}</b> · Misses <b class="warn">${attMiss}</b> · False alarms <b class="bad">${attFA}</b> · Mean RT <b>${rtMean.toFixed(0)} ms</b>`;
+  $("attLive").innerHTML+=`<div style="margin-top:12px"><button id="toT3">Continue → Recall test</button></div>`;
+  $("toT3").onclick=()=>{step(3);go("t3");recStudy();};
+};
+function attPress(){
+  if(!attRunning||$("attStim").dataset.pending!=="1")return;
+  const rt=performance.now()-attOn;
+  if(attSeq[attI]===7){attHits++;attRT.push(+rt.toFixed(1));}
+  else attFA++;
+  $("attStim").dataset.pending="0";
+}
+$("pressBtn").onclick=attPress;
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&attRunning){e.preventDefault();attPress();}});
+
+// ---------- TEST 3: RECALL ----------
+const STORY="On a sunny afternoon, a friend took his playful dog for a walk in the quiet park. They threw a red ball across the grassy lawn.";
+const KEYS=["sunny","friend","dog","park","ball"];
+const REC_TIME=12, DISTRACT=6;
+async function recStudy(){
+  $("recPhase").innerHTML=`<div class="sub" style="margin-bottom:10px">⏱ Study phase — <b id="recCd" style="color:var(--green-primary)">${REC_TIME}</b>s</div>
+  <div class="card" style="background:var(--bg-secondary);border:1px solid var(--border-emerald);font-size:15px;line-height:1.6"><b>${STORY}</b></div>`;
+  for(let t=REC_TIME;t>0;t--){$("recCd").textContent=t;await sleep(1000);}
+  recDistract();
+}
+async function recDistract(){
+  $("recPhase").innerHTML=`<div class="sub" style="margin-bottom:10px">Cognitive distractor: count backwards aloud — <b id="disCd" style="color:var(--green-primary)">${DISTRACT}</b>s</div><div class="big" id="disN">50</div>`;
+  for(let t=DISTRACT;t>0;t--){$("disCd").textContent=t;$("disN").textContent=50-(DISTRACT-t);await sleep(1000);}
+  $("recPhase").innerHTML=`<div class="sub" style="margin-bottom:10px">Type everything you remember from the narrative:</div>
+  <textarea id="recTxt" placeholder="E.g. Sunny day, dog and friend in the park with a ball…"></textarea>
+  <div style="margin-top:12px"><button id="recSub">Extract & Submit Features</button></div>`;
+  $("recSub").onclick=()=>{
+    const txt=$("recTxt").value.toLowerCase();
+    const found=KEYS.filter(k=>txt.includes(k));
+    R.recall={keywords:KEYS,found,n_found:found.length,acc:+(found.length/KEYS.length).toFixed(3)};
+    showResults();
+  };
+}
+
+// ---------- RESULTS ----------
+function featVec(){
+  const m=R.memory,a=R.attention,r=R.recall;
+  return [+m.acc,+m.precision,m.fp,+a.hit_rate,+a.fa_rate,+(a.rt_mean_ms/1000).toFixed(3),
+    +(a.rt_std_ms/1000).toFixed(3),a.misses,+r.acc,r.n_found];
+}
+function mockEmbed(v,dim=16,seed=11){
+  let s=seed;const rnd=()=> (s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
+  const P=[];for(let i=0;i<v.length*dim;i++)P.push(rnd()*2-1);
+  const e=[];for(let j=0;j<dim;j++){let t=0;for(let i=0;i<v.length;i++)t+=v[i]*P[i*dim+j];e.push(+t.toFixed(4));}
+  const n=Math.sqrt(e.reduce((a,b)=>a+b*b,0))||1;return e.map(x=>+(x/n).toFixed(4));
+}
+function showResults(){
+  step(4);go("t4");
+  const m=R.memory,a=R.attention,r=R.recall;
+  $("resTable").innerHTML=`<table>
+  <thead><tr><th>Indicator</th><th>Score</th><th>Clinical Context</th></tr></thead>
+  <tbody>
+  <tr><td>Memory Accuracy</td><td><b class="good">${(m.acc*100).toFixed(0)}%</b> (${m.tp}/${MEM_SHOW_N})</td><td class="sub">False alarms: ${m.fp}</td></tr>
+  <tr><td>Attention Hit Rate</td><td><b class="good">${(a.hit_rate*100).toFixed(0)}%</b> (${a.hits}/${a.n_targets})</td><td class="sub">Misses: ${a.misses}, FA: ${a.false_alarms}</td></tr>
+  <tr><td>Attention Reaction Time</td><td><b class="good">${a.rt_mean_ms} ms</b></td><td class="sub">Jitter: ±${a.rt_std_ms} ms</td></tr>
+  <tr><td>Delayed Narrative Recall</td><td><b class="good">${(r.acc*100).toFixed(0)}%</b> (${r.n_found}/${KEYS.length})</td><td class="sub">Post-distractor retention</td></tr>
+  </tbody></table>`;
+  const fv=featVec(), emb=mockEmbed(fv);
+  const payload={
+    tests:R,
+    feature_names:["memory_acc","memory_prec","memory_fa","att_hit_rate","att_fa_rate","att_rt_mean_s","att_rt_std_s","att_misses","recall_acc","recall_keywords"],
+    feature_vector:fv,
+    cognitive_embedding:emb,
+    embedding_dim:emb.length,
+    note:"NeuroVision AI screening decision support only — not a definitive medical diagnosis"
+  };
+  $("featJson").textContent=JSON.stringify(payload,null,2);
+  $("dlBtn").onclick=()=>{
+    const b=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const u=URL.createObjectURL(b),l=document.createElement("a");
+    l.href=u;l.download="neurovision_cognitive_vector.json";l.click();URL.revokeObjectURL(u);
+  };
+}
+$("restartBtn").onclick=()=>location.reload();
+step(1);memStudy();
+</script>
+</body>
+</html>

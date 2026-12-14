@@ -1,0 +1,228 @@
+{
+  "dataset": "Falah/Alzheimer_MRI (5120 train/1280 test, slice-level)",
+  "caveats": "no patient IDs; comparative use; final=OASIS patient-level",
+  "models": {
+    "best_cnn": {
+      "params": 304932,
+      "slice_4class": {
+        "acc": 0.5828125,
+        "f1_macro": 0.6195535636320657,
+        "auc": 0.8207555512529835,
+        "per_class": {
+          "Mild_Demented": {
+            "precision": 0.418,
+            "recall": 0.372,
+            "f1": 0.394
+          },
+          "Moderate_Demented": {
+            "precision": 1.0,
+            "recall": 0.867,
+            "f1": 0.929
+          },
+          "Non_Demented": {
+            "precision": 0.68,
+            "recall": 0.751,
+            "f1": 0.714
+          },
+          "Very_Mild_Demented": {
+            "precision": 0.466,
+            "recall": 0.42,
+            "f1": 0.442
+          }
+        },
+        "cm": [
+          [
+            64,
+            0,
+            17,
+            91
+          ],
+          [
+            0,
+            13,
+            0,
+            2
+          ],
+          [
+            30,
+            0,
+            476,
+            128
+          ],
+          [
+            59,
+            0,
+            207,
+            193
+          ]
+        ],
+        "classes": [
+          "Mild_Demented",
+          "Moderate_Demented",
+          "Non_Demented",
+          "Very_Mild_Demented"
+        ]
+      },
+      "slice_risk_3class": {
+        "acc": 0.5828125,
+        "f1_macro": 0.5306857651133806,
+        "auc": 0.7693069621804831,
+        "per_class": {
+          "LOW": {
+            "precision": 0.68,
+            "recall": 0.751,
+            "f1": 0.714
+          },
+          "MODERATE": {
+            "precision": 0.466,
+            "recall": 0.42,
+            "f1": 0.442
+          },
+          "HIGH": {
+            "precision": 0.464,
+            "recall": 0.412,
+            "f1": 0.436
+          }
+        },
+        "cm": [
+          [
+            476,
+            128,
+            30
+          ],
+          [
+            207,
+            193,
+            59
+          ],
+          [
+            17,
+            93,
+            77
+          ]
+        ],
+        "classes": [
+          "LOW",
+          "MODERATE",
+          "HIGH"
+        ]
+      },
+      "mild_vs_moderate": {
+        "n": 187,
+        "acc": 0.9893048128342246,
+        "auc": 0.9844961240310077
+      }
+    },
+    "best_vit": {
+      "params": 2823172,
+      "slice_4class": {
+        "acc": 0.52734375,
+        "f1_macro": 0.3663385387040538,
+        "auc": 0.7648265891166237,
+        "per_class": {
+          "Mild_Demented": {
+            "precision": 0.282,
+            "recall": 0.448,
+            "f1": 0.346
+          },
+          "Moderate_Demented": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Non_Demented": {
+            "precision": 0.743,
+            "recall": 0.603,
+            "f1": 0.666
+          },
+          "Very_Mild_Demented": {
+            "precision": 0.438,
+            "recall": 0.471,
+            "f1": 0.454
+          }
+        },
+        "cm": [
+          [
+            77,
+            0,
+            9,
+            86
+          ],
+          [
+            10,
+            0,
+            0,
+            5
+          ],
+          [
+            66,
+            0,
+            382,
+            186
+          ],
+          [
+            120,
+            0,
+            123,
+            216
+          ]
+        ],
+        "classes": [
+          "Mild_Demented",
+          "Moderate_Demented",
+          "Non_Demented",
+          "Very_Mild_Demented"
+        ]
+      },
+      "slice_risk_3class": {
+        "acc": 0.53125,
+        "f1_macro": 0.5036341278646423,
+        "auc": 0.7350927124123375,
+        "per_class": {
+          "LOW": {
+            "precision": 0.743,
+            "recall": 0.603,
+            "f1": 0.666
+          },
+          "MODERATE": {
+            "precision": 0.475,
+            "recall": 0.375,
+            "f1": 0.419
+          },
+          "HIGH": {
+            "precision": 0.312,
+            "recall": 0.674,
+            "f1": 0.426
+          }
+        },
+        "cm": [
+          [
+            382,
+            138,
+            114
+          ],
+          [
+            123,
+            172,
+            164
+          ],
+          [
+            9,
+            52,
+            126
+          ]
+        ],
+        "classes": [
+          "LOW",
+          "MODERATE",
+          "HIGH"
+        ]
+      },
+      "mild_vs_moderate": {
+        "n": 187,
+        "acc": 0.9197860962566845,
+        "auc": 0.6810077519379845
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "subject": "DEMO000",
+  "risk": "LOW",
+  "confidence": 1.0,
+  "margin": 1.0,
+  "probabilities": {
+    "LOW": 1.0,
+    "MODERATE": 0.0,
+    "HIGH": 0.0
+  },
+  "mri": {
+    "probs_4class": {
+      "Mild_Demented": 0.2648,
+      "Moderate_Demented": 0.0149,
+      "Non_Demented": 0.3472,
+      "Very_Mild_Demented": 0.3731
+    },
+    "risk_probs": {
+      "LOW": 0.3472,
+      "MODERATE": 0.3731,
+      "HIGH": 0.2797
+    },
+    "top_regions": [
+      {
+        "region": "lower-center-right",
+        "importance": 1.0
+      },
+      {
+        "region": "center-right",
+        "importance": 0.814
+      },
+      {
+        "region": "upper-mid-left",
+        "importance": 0.708
+      }
+    ],
+    "grid": [
+      [
+        0.0,
+        0.7081338167190552,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.8144892454147339,
+        0.0
+      ],
+      [
+        0.10595758259296417,
+        0.05604896694421768,
+        1.0,
+        0.0
+      ],
+      [
+        0.05642824247479439,
+        0.0,
+        0.09616833180189133,
+        0.020447131246328354
+      ]
+    ]
+  },
+  "cognitive": {
+    "features": {
+      "memory_acc": 0.75,
+      "memory_prec": 0.857,
+      "memory_fa": 1.0,
+      "att_hit_rate": 0.8,
+      "att_fa_rate": 0.0667,
+      "att_rt_mean_s": 0.5123,
+      "att_rt_std_s": 0.1205,
+      "att_misses": 2.0,
+      "recall_acc": 0.6364,
+      "recall_keywords": 7.0
+    },
+    "top_indicators": [
+      {
+        "input": "recall_keywords",
+        "drop": 0.9854
+      },
+      {
+        "input": "memory_acc",
+        "drop": 0.0
+      },
+      {
+        "input": "memory_prec",
+        "drop": 0.0
+      },
+      {
+        "input": "memory_fa",
+        "drop": 0.0
+      }
+    ]
+  },
+  "fusion": {
+    "mri_contribution": 0.06,
+    "cognitive_contribution": 0.94,
+    "top_mri_inputs": [
+      {
+        "input": "P(Mild_Demented)",
+        "drop": 0.0
+      },
+      {
+        "input": "P(Moderate_Demented)",
+        "drop": 0.0
+      }
+    ]
+  },
+  "recommendations": [
+    "No elevated imaging/cognitive pattern detected in this screening.",
+    "Maintain brain-healthy habits: exercise, sleep, social and mental activity.",
+    "Repeat screening in 12 months or sooner if concerns arise."
+  ],
+  "calibration_note": "Fusion head trained on synthetic paired data: probabilities are comparative, not calibrated. Refit on real paired data before quoting confidence clinically.",
+  "disclaimer": "AI-assisted screening only. Not a medical diagnosis."
+}

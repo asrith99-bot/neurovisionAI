@@ -1,0 +1,104 @@
+{
+  "note": "SYNTHETIC data \u2014 same harness as real OASIS runs; rerun on OASIS for final numbers.",
+  "risk_map": {
+    "NonDemented": "LOW",
+    "VeryMildDemented": "MODERATE",
+    "MildDemented": "HIGH"
+  },
+  "models": {
+    "cnn_baseline": {
+      "params": 28163,
+      "slice": {
+        "acc": 1.0,
+        "f1": 1.0,
+        "auc": 0.9884259259259259,
+        "cm": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "patient": {
+        "acc": 1.0,
+        "f1": 1.0,
+        "auc": 1.0,
+        "cm": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "tiny_vit": {
+      "params": 411555,
+      "slice": {
+        "acc": 1.0,
+        "f1": 1.0,
+        "auc": 1.0,
+        "cm": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "patient": {
+        "acc": 1.0,
+        "f1": 1.0,
+        "auc": 1.0,
+        "cm": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "dataset": "Falah/Alzheimer_MRI (HF, 5120/1280, slice-level provided split)",
+  "caveats": "no patient IDs; possible augmentation leakage; comparative use only",
+  "risk_map": {
+    "Non_Demented": "LOW",
+    "Very_Mild_Demented": "MODERATE",
+    "Mild_Demented": "HIGH",
+    "Moderate_Demented": "HIGH"
+  },
+  "models": {
+    "cnn_baseline": {
+      "params": 28228,
+      "slice_4class": {
+        "acc": 0.51640625,
+        "f1": 0.23276138171469976,
+        "auc": 0.7429442828414253,
+        "cm": [
+          [
+            0,
+            0,
+            109,
+            63
+          ],
+          [
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            0,
+            576,
+            58
+          ],
+          [
+            2,
+            0,
+            372,
+            85
+          ]
+        ],
+        "classes": [
+          "Mild_Demented",
+          "Moderate_Demented",
+          "Non_Demented",
+          "Very_Mild_Demented"
+        ]
+      },
+      "slice_risk_3class": {
+        "acc": 0.51640625,
+        "f1": 0.3105994779516184,
+        "auc": 0.7227165289436467,
+        "cm": [
+          [
+            576,
+            56,
+            2
+          ],
+          [
+            372,
+            85,
+            2
+          ],
+          [
+            116,
+            71,
+            0
+          ]
+        ],
+        "classes": [
+          "LOW",
+          "MODERATE",
+          "HIGH"
+        ]
+      }
+    },
+    "tiny_vit": {
+      "params": 411652,
+      "slice_4class": {
+        "acc": 0.5640625,
+        "f1": 0.3770596088886638,
+        "auc": 0.7589834290878843,
+        "cm": [
+          [
+            68,
+            0,
+            33,
+            71
+          ],
+          [
+            7,
+            0,
+            4,
+            4
+          ],
+          [
+            38,
+            0,
+            476,
+            120
+          ],
+          [
+            77,
+            0,
+            204,
+            178
+          ]
+        ],
+        "classes": [
+          "Mild_Demented",
+          "Moderate_Demented",
+          "Non_Demented",
+          "Very_Mild_Demented"
+        ]
+      },
+      "slice_risk_3class": {
+        "acc": 0.56875,
+        "f1": 0.5107360061787981,
+        "auc": 0.7508041755257692,
+        "cm": [
+          [
+            475,
+            103,
+            56
+          ],
+          [
+            202,
+            170,
+            87
+          ],
+          [
+            36,
+            68,
+            83
+          ]
+        ],
+        "classes": [
+          "LOW",
+          "MODERATE",
+          "HIGH"
+        ]
+      }
+    }
+  }
+}

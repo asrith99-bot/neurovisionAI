@@ -1,0 +1,1 @@
+{"memory": {"tp": 6, "fp": 1, "precision": 0.857}, "attention": {"hits": 8, "n_targets": 10, "false_alarms": 2, "trials": 40, "rt_mean_ms": 512.3, "rt_std_ms": 120.5, "misses": 2}, "recall": {"n_found": 7, "keywords": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"]}}
